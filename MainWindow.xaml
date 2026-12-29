@@ -1,98 +1,51 @@
 ﻿<Window x:Class="RedirectScreen.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Redirect Screen"
-        Width="420"
-        SizeToContent="Height">
+        Title="Redirect Screen" Width="420" SizeToContent="Height">
 
     <Window.Resources>
         <DataTemplate x:Key="CartaoMonitor">
             <DockPanel>
-                <TextBlock DockPanel.Dock="Left"
-                        Text="&#xE7F4;"
-                        FontFamily="Segoe MDL2 Assets"
-                           FontSize="20"
-                        Foreground="#9CA3AF"
-                        VerticalAlignment="Center"
-                        Margin="0,0,14,0"/>
-
-                <Border x:Name="Selo"
-                        DockPanel.Dock="Right"
-                        Background="#343945"
-                        CornerRadius="8"
-                        Padding="8,3"
-                        VerticalAlignment="Center"
-                        Visibility="Collapsed">
-                    <TextBlock Text="Atual"
-                            FontSize="11"/>
+                <TextBlock DockPanel.Dock="Left" Text="&#xE7F4;" FontFamily="Segoe MDL2 Assets" FontSize="20"
+                           Foreground="{DynamicResource TextoSuave}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                <Border x:Name="Selo" DockPanel.Dock="Right" Background="{DynamicResource Borda}" CornerRadius="8"
+                        Padding="8,3" VerticalAlignment="Center" Visibility="Collapsed">
+                    <TextBlock Text="Atual" FontSize="11" />
                 </Border>
-
-                <TextBlock x:Name="Seta"
-                        DockPanel.Dock="Right"
-                        Text="→"
-                        FontSize="18"
-                           Foreground="#3478F6"
-                        VerticalAlignment="Center"/>
-
+                <TextBlock x:Name="Seta" DockPanel.Dock="Right" Text="→" FontSize="18"
+                           Foreground="{DynamicResource Destaque}" VerticalAlignment="Center" />
                 <StackPanel>
-                    <TextBlock Text="{Binding Nome}"
-                            FontSize="15"
-                            FontWeight="SemiBold"/>
-                    <TextBlock Text="{Binding Detalhes}"
-                            FontSize="12"
-                            Foreground="#9CA3AF"/>
+                    <TextBlock Text="{Binding Nome}" FontSize="15" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Detalhes}" FontSize="12" Foreground="{DynamicResource TextoSuave}" />
                 </StackPanel>
             </DockPanel>
-
             <DataTemplate.Triggers>
-                <DataTrigger Binding="{Binding Atual}"
-                        Value="True">
-                    <Setter TargetName="Selo"
-                            Property="Visibility"
-                            Value="Visible"/>
-                    <Setter TargetName="Seta"
-                            Property="Visibility"
-                            Value="Collapsed"/>
+                <DataTrigger Binding="{Binding Atual}" Value="True">
+                    <Setter TargetName="Selo" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="Seta" Property="Visibility" Value="Collapsed" />
                 </DataTrigger>
             </DataTemplate.Triggers>
         </DataTemplate>
-        
+
         <Style TargetType="Button">
-            <Setter Property="Foreground"
-                    Value="#F3F4F6"/>
-            <Setter Property="Margin"
-                    Value="0,8,0,0"/>
-            <Setter Property="Cursor"
-                    Value="Hand"/>
+            <Setter Property="Foreground" Value="{DynamicResource Texto}" />
+            <Setter Property="Margin" Value="0,8,0,0" />
+            <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Fundo"
-                                Background="#22252D"
-                                CornerRadius="10"
-                                BorderBrush="#343945"
-                                BorderThickness="1"
-                                Padding="16">
+                        <Border x:Name="Fundo" Background="{DynamicResource Superficie}" CornerRadius="10"
+                                BorderBrush="{DynamicResource Borda}" BorderThickness="1" Padding="16">
                             <ContentPresenter HorizontalAlignment="Stretch" />
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver"
-                                    Value="True">
-                                <Setter TargetName="Fundo"
-                                        Property="Background"
-                                        Value="#1C2C49"/>
-                                <Setter TargetName="Fundo"
-                                        Property="BorderBrush"
-                                        Value="#3478F6"/>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fundo" Property="Background" Value="{DynamicResource Realce}" />
+                                <Setter TargetName="Fundo" Property="BorderBrush" Value="{DynamicResource Destaque}" />
                             </Trigger>
-                            <Trigger Property="IsKeyboardFocused"
-                                    Value="True">
-                                <Setter TargetName="Fundo"
-                                        Property="Background"
-                                        Value="#1C2C49"/>
-                                <Setter TargetName="Fundo"
-                                        Property="BorderBrush"
-                                        Value="#62A0FF"/>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Fundo" Property="Background" Value="{DynamicResource Realce}" />
+                                <Setter TargetName="Fundo" Property="BorderBrush" Value="{DynamicResource DestaqueSuave}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -102,19 +55,12 @@
     </Window.Resources>
 
     <!-- a margem dá espaço para a animação de subida -->
-    <Border x:Name="Painel"
-            Margin="16"
-            Background="#17191F"
-            CornerRadius="14"
-            BorderBrush="#343945"
-            BorderThickness="1.5">
+    <Border x:Name="Painel" Margin="16" Background="{DynamicResource Fundo}" CornerRadius="14"
+            BorderBrush="{DynamicResource Borda}" BorderThickness="1.5">
         <StackPanel Margin="24">
-            <TextBlock Text="Redirect Screen"
-                    Foreground="#F3F4F6"
-                       FontSize="20"
-                    FontWeight="SemiBold"
-                    Margin="0,0,0,8"/>
-            <StackPanel x:Name="Lista"/>
+            <TextBlock Text="Redirect Screen" Foreground="{DynamicResource Texto}"
+                       FontSize="20" FontWeight="SemiBold" Margin="0,0,0,8" />
+            <StackPanel x:Name="Lista" />
         </StackPanel>
     </Border>
 </Window>

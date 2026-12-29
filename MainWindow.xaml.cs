@@ -249,25 +249,10 @@ public partial class MainWindow : Window
     {
         var menu = new Forms.ContextMenuStrip();
 
-        void AbrirPrincipal()
-        {
-            if (principal == null || !principal.IsLoaded)
-                principal = new PrincipalWindow(this);
-
-            principal.Show();
-            principal.Activate();
-        }
-
         menu.Items.Add("Configurações", null, (sender, e) => new ConfiguracoesWindow(this).ShowDialog());
 
         menu.Items.Add("Abrir", null, (sender, e) => AbrirPrincipal());
         bandeja.DoubleClick += (sender, e) => AbrirPrincipal();
-
-        var inicio = new Forms.ToolStripMenuItem("Iniciar com o Windows");
-        inicio.Checked = IniciaComWindows();
-        inicio.CheckOnClick = true;
-        inicio.Click += (sender, e) => DefinirInicio(inicio.Checked);
-        menu.Items.Add(inicio);
 
         menu.Items.Add("Sair", null, (sender, e) =>
         {
@@ -281,8 +266,25 @@ public partial class MainWindow : Window
         bandeja.Visible = true;
     }
 
+    void AbrirPrincipal()
+    {
+        if (principal == null || !principal.IsLoaded)
+            principal = new PrincipalWindow(this);
+
+        principal.Show();
+        principal.Activate();
+    }
+
+
     void AvisarAbertura()
     {
+        if (!config.JaAbriu)
+        {
+            config.JaAbriu = true;
+            config.Salvar();
+            AbrirPrincipal();
+        }
+        
         if (Environment.GetCommandLineArgs().Contains("--inicio"))
             return;
 

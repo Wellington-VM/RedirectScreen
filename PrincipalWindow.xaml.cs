@@ -1,6 +1,5 @@
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
 using Screen = System.Windows.Forms.Screen;
 
 namespace RedirectScreen;
@@ -14,11 +13,6 @@ public partial class PrincipalWindow : Window
         this.barra = barra;
         InitializeComponent();
         DesenharMapa();
-    }
-
-    void AbrirConfiguracoes(object sender, RoutedEventArgs e)
-    {
-        new ConfiguracoesWindow(barra) { Owner = this }.ShowDialog();
     }
 
     void DesenharMapa()
@@ -46,17 +40,20 @@ public partial class PrincipalWindow : Window
                 Width = tela.Bounds.Width * escala - 6, // 6 = espaço entre eles
                 Height = tela.Bounds.Height * escala - 6,
                 CornerRadius = new CornerRadius(8),
-                Background = Cor(tela.Primary ? "#3478F6" : "#343945"),
                 Child = new TextBlock
                 {
                     Text = numero.ToString(),
-                    Foreground = Cor("#F3F4F6"),
                     FontSize = 24,
                     FontWeight = FontWeights.SemiBold,
                     HorizontalAlignment = HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Center
                 }
             };
+
+            // segue o tema, mesmo se ele mudar com a tela aberta
+            monitor.SetResourceReference(Border.BackgroundProperty, tela.Primary ? "Destaque" : "Borda");
+            ((TextBlock)monitor.Child).SetResourceReference(
+                TextBlock.ForegroundProperty, tela.Primary ? "TextoNoDestaque" : "Texto");
 
             Canvas.SetLeft(monitor, sobraX + (tela.Bounds.Left - esquerda) * escala);
             Canvas.SetTop(monitor, sobraY + (tela.Bounds.Top - topo) * escala);
@@ -66,5 +63,8 @@ public partial class PrincipalWindow : Window
         }
     }
 
-    static Brush Cor(string hex) => (Brush)new BrushConverter().ConvertFromString(hex)!;
+    void AbrirConfiguracoes(object sender, RoutedEventArgs e)
+    {
+        new ConfiguracoesWindow(barra) { Owner = this }.ShowDialog();
+    }
 }

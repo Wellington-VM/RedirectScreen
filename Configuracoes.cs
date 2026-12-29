@@ -15,6 +15,8 @@ public class Configuracoes
     public bool Alt { get; set; } = true;
     public bool Shift { get; set; } = true;
     public Key Tecla { get; set; } = Key.M;
+    public string Tema { get; set; } = "Original";
+    public bool JaAbriu { get; set; } = false;
 
     // =====================================================
     // VALORES CALCULADOS (não vão para o arquivo)

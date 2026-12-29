@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace RedirectScreen;
@@ -14,6 +15,10 @@ public partial class ConfiguracoesWindow : Window
         this.barra = barra;
         Atual.Text = barra.TextoAtalho;
         PreviewKeyDown += CapturarAtalho;
+
+        Inicio.IsChecked = barra.InicioAutomatico;
+        foreach (RadioButton opcao in Temas.Children)
+            opcao.IsChecked = (string)opcao.Content == barra.TemaAtual;
     }
 
     void CapturarAtalho(object sender, KeyEventArgs e)
@@ -25,6 +30,9 @@ public partial class ConfiguracoesWindow : Window
         bool shift = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);
 
         if (alt && tecla == Key.F4) return; // deixa o Alt + F4 fechar
+
+        // Tab e Espaço continuam navegando pela tela
+        if (!ctrl && !alt && (tecla == Key.Tab || tecla == Key.Space)) return;
 
         e.Handled = true;
 
@@ -55,4 +63,10 @@ public partial class ConfiguracoesWindow : Window
             Aviso.Text = "Essa combinação já está em uso. Tente outra.";
         }
     }
+
+    void EscolherTema(object sender, RoutedEventArgs e) =>
+        barra.TrocarTema((string)((RadioButton)sender).Content);
+
+    void MudarInicio(object sender, RoutedEventArgs e) =>
+        barra.InicioAutomatico = Inicio.IsChecked == true;
 }

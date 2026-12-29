@@ -8,6 +8,7 @@ public partial class App : Application
 
     void Iniciar(object sender, StartupEventArgs e)
     {
+        Temas.Aplicar(Configuracoes.Carregar().Tema);
         barra = new MainWindow();
     }
 }

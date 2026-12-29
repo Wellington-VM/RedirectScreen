@@ -10,6 +10,20 @@ public partial class MainWindow
     static extern bool UnregisterHotKey(IntPtr hWnd, int id);
 
     public string TextoAtalho => config.TextoAtalho;
+    public string TemaAtual => config.Tema;
+
+    public bool InicioAutomatico
+    {
+        get => IniciaComWindows();
+        set => DefinirInicio(value);
+    }
+
+    public void TrocarTema(string nome)
+    {
+        config.Tema = nome;
+        config.Salvar();
+        Temas.Aplicar(nome);
+    }
 
     public bool TrocarAtalho(bool ctrl, bool alt, bool shift, Key tecla)
     {
