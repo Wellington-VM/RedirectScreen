@@ -1,20 +1,47 @@
 <Window x:Class="RedirectScreen.PrincipalWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Redirect Screen" Width="480" SizeToContent="Height"
-        Background="{DynamicResource Fundo}" ResizeMode="NoResize"
-        WindowStartupLocation="CenterScreen">
+        Title="Redirect Screen" Width="620" SizeToContent="Height"
+        Background="{DynamicResource Fundo}" TextElement.Foreground="{DynamicResource Texto}"
+        ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen">
 
     <StackPanel Margin="24">
-        <TextBlock Text="Seus monitores" Foreground="{DynamicResource Texto}"
-                   FontSize="22" FontWeight="SemiBold" />
-        <TextBlock x:Name="Total" Foreground="{DynamicResource TextoSuave}" Margin="0,4,0,16" />
+        <!-- cabeçalho -->
+        <DockPanel>
+            <Border DockPanel.Dock="Left" Width="40" Height="40" CornerRadius="10"
+                    Background="{DynamicResource Destaque}" Margin="0,0,12,0">
+                <TextBlock Text="&#xE7F4;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="White"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <TextBlock DockPanel.Dock="Right" Text="● Ativo" Foreground="#22C55E" VerticalAlignment="Center" />
+            <StackPanel>
+                <TextBlock Text="Redirect Screen" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Text="Gerenciador de monitores" Foreground="{DynamicResource TextoSuave}" />
+            </StackPanel>
+        </DockPanel>
 
-        <Border Background="{DynamicResource Superficie}" CornerRadius="12" Padding="16">
-            <Canvas x:Name="Mapa" Width="380" Height="180" />
+        <!-- mapa -->
+        <Border Background="{DynamicResource Superficie}" CornerRadius="12" Padding="16" Margin="0,20,0,0">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,12">
+                    <TextBlock x:Name="Total" DockPanel.Dock="Right" Foreground="#22C55E" />
+                    <TextBlock Text="Monitores conectados" FontWeight="SemiBold" />
+                </DockPanel>
+                <Canvas x:Name="Mapa" Width="540" Height="170" />
+            </StackPanel>
         </Border>
 
-        <Button Content="⚙  Configurações" Click="AbrirConfiguracoes" Margin="0,16,0,0"
-                HorizontalAlignment="Left" Style="{StaticResource Botao}" />
+        <!-- ação rápida -->
+        <Button Content="Identificar monitores  ·  mostra o número em cada tela  ›" Click="Identificar"
+                Margin="0,12,0,0" Style="{StaticResource Botao}" />
+
+        <!-- rodapé -->
+        <TextBlock x:Name="Atalho" Margin="0,16,0,12" Foreground="{DynamicResource TextoSuave}" />
+        <DockPanel>
+            <TextBlock DockPanel.Dock="Right" Text="Versão 1.0.0" VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextoSuave}" />
+            <Button Content="⚙  Configurações" Click="AbrirConfiguracoes" HorizontalAlignment="Left"
+                    Style="{StaticResource Botao}" />
+        </DockPanel>
     </StackPanel>
 </Window>

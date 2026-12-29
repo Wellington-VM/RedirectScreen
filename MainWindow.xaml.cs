@@ -260,7 +260,7 @@ public partial class MainWindow : Window
             Application.Current.Shutdown();
         });
 
-        bandeja.Icon = System.Drawing.SystemIcons.Application;
+        bandeja.Icon = System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!);
         bandeja.Text = "Redirect Screen";
         bandeja.ContextMenuStrip = menu;
         bandeja.Visible = true;
@@ -278,18 +278,11 @@ public partial class MainWindow : Window
 
     void AvisarAbertura()
     {
-        if (!config.JaAbriu)
-        {
-            config.JaAbriu = true;
-            config.Salvar();
-            AbrirPrincipal();
-        }
-        
         if (Environment.GetCommandLineArgs().Contains("--inicio"))
             return;
 
-        bandeja.ShowBalloonTip(3000, "Redirect Screen está aberto",
-            $"Aperte {config.TextoAtalho} para mover uma janela.", Forms.ToolTipIcon.Info);
+        Notificacao.Mostrar("Redirect Screen está aberto",
+            $"Aperte {config.TextoAtalho} para mover uma janela.");
     }
 
     // =====================================================

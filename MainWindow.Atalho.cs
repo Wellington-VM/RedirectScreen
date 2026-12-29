@@ -12,6 +12,8 @@ public partial class MainWindow
     public string TextoAtalho => config.TextoAtalho;
     public string TemaAtual => config.Tema;
 
+    public void MostrarPrincipal() => AbrirPrincipal();
+
     public bool InicioAutomatico
     {
         get => IniciaComWindows();
