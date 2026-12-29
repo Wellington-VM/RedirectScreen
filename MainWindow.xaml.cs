@@ -12,6 +12,8 @@ using Screen = System.Windows.Forms.Screen;
 
 namespace RedirectScreen;
 
+record CartaoMonitor(string Nome, string Detalhes, bool Atual);
+
 public partial class MainWindow : Window
 {
     // =====================================================
@@ -26,6 +28,8 @@ public partial class MainWindow : Window
     IntPtr janelaAlvo;
     DispatcherTimer? vigia;
     bool fechando;
+    PrincipalWindow? principal;
+    readonly Configuracoes config = Configuracoes.Carregar();
 
     // =====================================================
     // CONSTRUTOR
@@ -147,10 +151,14 @@ public partial class MainWindow : Window
 
         foreach (Screen tela in telas)
         {
-            string atual = tela.DeviceName == telaDaJanela.DeviceName ? "  ·  atual" : "";
+            var area = tela.Bounds;
+            string detalhes = $"{area.Width} × {area.Height}";
+            if (tela.Primary) detalhes = "Principal  ·  " + detalhes;
+            if (area.Height > area.Width) detalhes += "  ·  Vertical";
 
             var botao = new Button();
-            botao.Content = $"Monitor {numero}  ·  {tela.Bounds.Width} × {tela.Bounds.Height}{atual}";
+            botao.Content = new CartaoMonitor($"Monitor {numero}", detalhes, tela.DeviceName == telaDaJanela.DeviceName);
+            botao.ContentTemplate = (DataTemplate)FindResource("CartaoMonitor");
             botao.Click += (sender, e) => Redirecionar(tela);
 
             Lista.Children.Add(botao);
@@ -213,9 +221,8 @@ public partial class MainWindow : Window
     {
         HwndSource.FromHwnd(minhaJanela).AddHook(ReceberMensagem);
 
-        // 1 = Alt, 2 = Ctrl, 4 = Shift | 0x4D = tecla M
-        if (!WindowsApi.RegisterHotKey(minhaJanela, 1, 1 | 2 | 4, 0x4D))
-            MessageBox.Show("Esse atalho já está em uso.");
+        if (!WindowsApi.RegisterHotKey(minhaJanela, 1, config.Modificadores, config.TeclaVirtual))
+            MessageBox.Show($"O atalho {config.TextoAtalho} já está em uso.");
     }
 
     IntPtr ReceberMensagem(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam, ref bool tratada)
@@ -242,6 +249,20 @@ public partial class MainWindow : Window
     {
         var menu = new Forms.ContextMenuStrip();
 
+        void AbrirPrincipal()
+        {
+            if (principal == null || !principal.IsLoaded)
+                principal = new PrincipalWindow(this);
+
+            principal.Show();
+            principal.Activate();
+        }
+
+        menu.Items.Add("Configurações", null, (sender, e) => new ConfiguracoesWindow(this).ShowDialog());
+
+        menu.Items.Add("Abrir", null, (sender, e) => AbrirPrincipal());
+        bandeja.DoubleClick += (sender, e) => AbrirPrincipal();
+
         var inicio = new Forms.ToolStripMenuItem("Iniciar com o Windows");
         inicio.Checked = IniciaComWindows();
         inicio.CheckOnClick = true;
@@ -266,7 +287,7 @@ public partial class MainWindow : Window
             return;
 
         bandeja.ShowBalloonTip(3000, "Redirect Screen está aberto",
-            "Aperte Ctrl + Alt + Shift + M para mover uma janela.", Forms.ToolTipIcon.Info);
+            $"Aperte {config.TextoAtalho} para mover uma janela.", Forms.ToolTipIcon.Info);
     }
 
     // =====================================================
